@@ -1,0 +1,33 @@
+### Test Case Documentation: Shopping Cart and Checkout Functionality
+
+Below are the detailed test cases based on the provided requirement analysis.
+
+| Test Case ID | Test Scenario | Preconditions | Test Steps | Test Data | Expected Result | Test Type |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| TC-001 | Add product to cart | User is logged in | Click "Add to Cart" on a product | Valid Product ID | Product is added to the cart; Cart count increments | Positive |
+| TC-002 | Add multiple unique products | User is logged in | Add Product A, then add Product B | Product IDs: 001, 002 | Both items appear in the cart | Positive |
+| TC-003 | Update item quantity | User is logged in; Cart contains items | Change quantity in input field and click "Update" | New quantity: 5 | Cart reflects the updated quantity and total price | Positive |
+| TC-004 | Checkout with items in cart | User is logged in; Cart contains items | Click the "Checkout" button | N/A | User is navigated to the Checkout/Payment page | Positive |
+| TC-005 | Checkout with empty cart | User is logged in; Cart is empty | Click the "Checkout" button | N/A | System prevents checkout (Button disabled or error shown) | Negative |
+| TC-006 | Unauthorized checkout | User is not logged in | Add items to cart; Click "Checkout" | N/A | System redirects user to login/registration page | Negative |
+| TC-007 | Invalid quantity input | User is logged in; Item exists in cart | Enter negative number or symbols in quantity field | "-1", "$#@" | System displays validation error; quantity remains unchanged | Negative |
+| TC-008 | Minimum valid quantity | User is logged in; Item exists in cart | Set quantity to 1 | 1 | Item remains in the cart with quantity 1 | Boundary |
+| TC-009 | Remove item via quantity | User is logged in; Item exists in cart | Set quantity to 0 | 0 | Item is removed from the cart; Cart count updates accordingly | Boundary |
+| TC-010 | Maximum quantity boundary | User is logged in; Item exists in cart | Enter an extremely high number (e.g., 9999999) | 9999999 | System displays a clear error if limit is exceeded (OR processes if no limit exists) | Boundary |
+
+***
+
+### Product Owner Clarification Required (Undefined Behavior)
+
+As a QA Engineer, I have flagged the following items for your review to ensure the testing strategy aligns with business intent:
+
+1.  **"Registered User" Definition:** Does the system require authentication *before* items can be added to the cart, or only when attempting to reach the checkout stage? 
+    *   *Risk:* Designing test cases for cart persistence for unauthenticated users vs. authenticated users.
+2.  **Checkout UI Behavior:** When the cart is empty, should the "Checkout" button be **Disabled (Greyed out)** or **Enabled with an Error Message**?
+    *   *Risk:* Currently, TC-005 assumes either is acceptable, but user experience and error handling logic differ significantly.
+3.  **Quantity Constraints:** Is there a hard limit (e.g., max 99 units per product)?
+    *   *Risk:* TC-010 cannot be fully validated without knowing the business-defined maximum.
+4.  **Inventory Handling:** If a user has an item in their cart but the inventory hits zero, should the system notify the user *during* the update quantity phase or *during* the checkout phase?
+    *   *Risk:* Missing requirement regarding "out-of-stock" management.
+5.  **Cart Persistence:** Should the cart be tied to a database (persistent after log out) or a session (cleared on log out)?
+    *   *Risk:* If this is not defined, we cannot verify if a user's items remain if they accidentally close their browser.

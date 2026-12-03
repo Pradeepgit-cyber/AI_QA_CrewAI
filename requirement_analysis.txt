@@ -1,0 +1,45 @@
+### Requirement Analysis Report
+
+**Task:** Analysis of E-commerce Shopping Cart and Checkout functionality.
+
+---
+
+### 1. Main Functionalities
+*   **User Authentication:** Verification of registered user status to access cart operations.
+*   **Cart Management (Add):** Adding a specific product to the user's shopping cart.
+*   **Cart Management (Update):** Modifying the quantity of products already present in the cart.
+*   **Checkout Initiation:** Triggering the process to complete the purchase of items in the cart.
+*   **Validation Logic:** Checking for cart state (empty vs. non-empty) prior to checkout.
+
+---
+
+### 2. Positive Scenarios
+*   **Add Product:** Verify a registered user can successfully add a valid product to an empty cart.
+*   **Add Multiple Products:** Verify a registered user can add multiple different products to the cart.
+*   **Update Quantity:** Verify a registered user can increase or decrease the quantity of an item already in the cart.
+*   **Checkout Process:** Verify a registered user with one or more items in the cart can proceed to the checkout page/process.
+*   **Cart Persistence:** Verify that items remain in the cart after adding/updating when navigating away and returning to the page.
+
+---
+
+### 3. Negative Scenarios
+*   **Checkout with Empty Cart:** Verify that a registered user cannot proceed to checkout if the cart contains zero items.
+*   **Unauthorized Checkout:** Verify that a non-registered (guest) user cannot perform checkout (based on the requirement specifying "registered users").
+*   **Invalid Quantity Update:** Verify the system prevents updating a product quantity to a non-numeric or invalid value (e.g., negative numbers, symbols).
+
+---
+
+### 4. Boundary Scenarios
+*   **Minimum Quantity:** Verify the system behavior when a user attempts to update a quantity to 1 (the lowest positive integer).
+*   **Maximum Quantity:** Verify the system behavior when a user adds the maximum allowed quantity (if any limit exists) or adds a very large quantity.
+*   **Removing Item:** Verify that updating a quantity to 0 effectively removes the item from the cart.
+*   **Zero Items:** Verify the checkout button is disabled or redirects to an error message when the cart count is exactly 0.
+
+---
+
+### 5. Missing or Unclear Requirements
+*   **Definition of "Registered User":** It is unclear if the system requires a login before adding to the cart or only before checking out.
+*   **Quantity Limits:** There is no mention of maximum purchase limits per item or total items per cart.
+*   **Empty Cart UI Behavior:** It is unclear if the "Checkout" button should be disabled (greyed out) or if the system should show an error message upon clicking an active button when the cart is empty.
+*   **Product Availability:** The requirements do not specify how the system should handle items that go out of stock while they are currently sitting in the user's cart.
+*   **State Persistence:** It is not specified if the cart session should persist after a user logs out and logs back in.

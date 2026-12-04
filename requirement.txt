@@ -1,0 +1,1 @@
+An e-commerce application should allow registered users to add products to their shopping cart, update product quantities and proceed to checkout. Users should not be allowed to checkout if their cart is empty.

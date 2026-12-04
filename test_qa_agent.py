@@ -7,13 +7,23 @@ from deepeval.test_case import LLMTestCase, SingleTurnParams
 
 # STEP 1: Original software requirement
 
-requirement = """
-An e-commerce application should allow registered users
-to add products to their shopping cart, update product
-quantities and proceed to checkout.
+# Read the same requirement used by CrewAI
 
-Users should not be allowed to checkout if their cart is empty.
-""".strip()
+project_folder = Path(__file__).resolve().parent
+
+requirement_file = project_folder / "requirement.txt"
+
+if not requirement_file.exists():
+    raise FileNotFoundError(
+        "requirement.txt not found."
+    )
+
+requirement = requirement_file.read_text(
+    encoding="utf-8"
+).strip()
+
+if not requirement:
+    raise ValueError("Software requirement is empty.")
 
 
 # STEP 2: Read CrewAI-generated test cases

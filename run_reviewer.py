@@ -65,13 +65,21 @@ if not test_cases:
 # STEP 5: Original software requirement
 # ============================================================
 
-requirement = """
-An e-commerce application should allow registered users
-to add products to their shopping cart, update product
-quantities and proceed to checkout.
+# Read the saved software requirement
 
-Users should not be allowed to checkout if their cart is empty.
-"""
+requirement_file = project_folder / "requirement.txt"
+
+if not requirement_file.exists():
+    raise FileNotFoundError(
+        "requirement.txt not found. Run main.py first."
+    )
+
+requirement = requirement_file.read_text(
+    encoding="utf-8"
+).strip()
+
+if not requirement:
+    raise ValueError("Software requirement is empty.")
 
 
 # ============================================================

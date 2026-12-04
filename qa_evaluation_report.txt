@@ -4,7 +4,7 @@ AI QA CREWAI - EVALUATION REPORT
 
 Project: AI_QA_CrewAI
 
-Report Created: December 03, 2026
+Report Created: December 04, 2026
 
 STLC Stages:
 1. Requirement Analysis
@@ -18,13 +18,13 @@ Agents:
 3. Test Reviewer
 
 Evaluation Framework: DeepEval 4.3.7
-Evaluation Model: Gemini 3.1 Flash Lite
+Evaluation Model: Gemini 3.5 Flash Lite
 Evaluation Metric: CrewAI QA Test Case Evaluation (GEval)
 
 EVALUATION RESULTS
 ------------------------------------------
 
-Evaluation Score: 0.7
+Evaluation Score: 1.0
 Threshold: 0.7
 Status: PASSED
 

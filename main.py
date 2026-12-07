@@ -3,23 +3,23 @@
 # Requirement Analysis, Test Generation and Test Review
 # ============================================================
 
-import os
-import re
-import shutil
-import tempfile
+import os      #Used to access environment variables.This reads your Gemini API key
+import re      #Your project uses it to remove unwanted date lines and duplicate report titles.
+import shutil  #Your project copies successfully generated reports from temporary folders into the main project folder.
+import tempfile  #Creates temporary folders.These folders allow the AI workflow to generate reports without immediately replacing your existing reports
 
-from pathlib import Path
-from datetime import datetime
+from pathlib import Path    #Used to manage file and folder locations.
+from datetime import datetime #Used to get the current time and date
 
-from dotenv import load_dotenv
-from crewai import Agent, Task, Crew, Process, LLM
+from dotenv import load_dotenv  #Used to load environment variables from your .env file
+from crewai import Agent, Task, Crew, Process, LLM #
 
 
 # ============================================================
 # STEP 1: PROJECT CONFIGURATION
 # ============================================================
 
-load_dotenv()
+load_dotenv()    #This loads variables from the .env file.
 
 project_folder = Path(__file__).resolve().parent
 

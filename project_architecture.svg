@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1050" viewBox="0 0 1500 1050">
+<rect width="100%" height="100%" fill="#f5f7fb"/>
+<text x="750" y="55" text-anchor="middle" font-family="Arial" font-size="32" font-weight="bold" fill="#17365d">AI QA CrewAI - Project Architecture</text>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<path d="M0,0 L0,6 L9,3 z" fill="#52677d"/>
+</marker>
+</defs>
+<rect x="30" y="90" width="440" height="65" rx="12" fill="#3978b7"/>
+<text x="250" y="130" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="white">1. AI Test Design</text>
+<rect x="30" y="185" width="440" height="80" rx="14" fill="#dcecfb" stroke="#45637e" stroke-width="2"/>
+<text x="250.0" y="215" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Business Requirement</text>
+<text x="250.0" y="241" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">requirement.txt</text>
+<line x1="250" y1="265" x2="250" y2="305" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="30" y="310" width="440" height="80" rx="14" fill="#dcecfb" stroke="#45637e" stroke-width="2"/>
+<text x="250.0" y="340" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Start AI Workflow</text>
+<text x="250.0" y="366" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">main.py</text>
+<line x1="250" y1="390" x2="250" y2="430" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="30" y="435" width="440" height="80" rx="14" fill="#dcecfb" stroke="#45637e" stroke-width="2"/>
+<text x="250.0" y="465" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Agent Coordination</text>
+<text x="250.0" y="491" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">CrewAI + Gemini LLM</text>
+<line x1="250" y1="515" x2="250" y2="555" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="30" y="560" width="440" height="80" rx="14" fill="#dcecfb" stroke="#45637e" stroke-width="2"/>
+<text x="250.0" y="590" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Requirement Analyst</text>
+<text x="250.0" y="616" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">requirement_analysis.txt</text>
+<line x1="250" y1="640" x2="250" y2="680" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="30" y="685" width="440" height="80" rx="14" fill="#dcecfb" stroke="#45637e" stroke-width="2"/>
+<text x="250.0" y="715" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Test Case Generator</text>
+<text x="250.0" y="741" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">generated_test_cases.txt</text>
+<line x1="250" y1="765" x2="250" y2="805" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="30" y="810" width="440" height="80" rx="14" fill="#dcecfb" stroke="#45637e" stroke-width="2"/>
+<text x="250.0" y="840" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Test Case Reviewer</text>
+<text x="250.0" y="866" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">qa_review_report.txt</text>
+<rect x="530" y="90" width="440" height="65" rx="12" fill="#8262bc"/>
+<text x="750" y="130" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="white">2. AI Evaluation</text>
+<rect x="530" y="185" width="440" height="80" rx="14" fill="#eee4fa" stroke="#45637e" stroke-width="2"/>
+<text x="750.0" y="215" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">AI Generated Output</text>
+<text x="750.0" y="241" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">Test cases / agent response</text>
+<line x1="750" y1="265" x2="750" y2="350" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="530" y="355" width="440" height="80" rx="14" fill="#eee4fa" stroke="#45637e" stroke-width="2"/>
+<text x="750.0" y="385" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">DeepEval Framework</text>
+<text x="750.0" y="411" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">Evaluate AI response quality</text>
+<line x1="750" y1="435" x2="750" y2="520" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="530" y="525" width="440" height="80" rx="14" fill="#eee4fa" stroke="#45637e" stroke-width="2"/>
+<text x="750.0" y="555" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Evaluation Threshold</text>
+<text x="750.0" y="581" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">Compare score with threshold</text>
+<line x1="750" y1="605" x2="750" y2="690" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="530" y="695" width="440" height="80" rx="14" fill="#eee4fa" stroke="#45637e" stroke-width="2"/>
+<text x="750.0" y="725" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Evaluation Report</text>
+<text x="750.0" y="751" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">qa_evaluation_report.txt</text>
+<rect x="1030" y="90" width="440" height="65" rx="12" fill="#329c7a"/>
+<text x="1250" y="130" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="white">3. Test Execution</text>
+<rect x="1030" y="185" width="440" height="80" rx="14" fill="#ddf5eb" stroke="#45637e" stroke-width="2"/>
+<text x="1250.0" y="215" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Sample Application</text>
+<text x="1250.0" y="241" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">shopping_cart.py</text>
+<line x1="1250" y1="265" x2="1250" y2="350" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1030" y="355" width="440" height="80" rx="14" fill="#ddf5eb" stroke="#45637e" stroke-width="2"/>
+<text x="1250.0" y="385" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Automated Test Cases</text>
+<text x="1250.0" y="411" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">test_qa_agent.py</text>
+<line x1="1250" y1="435" x2="1250" y2="520" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1030" y="525" width="440" height="80" rx="14" fill="#ddf5eb" stroke="#45637e" stroke-width="2"/>
+<text x="1250.0" y="555" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">pytest Execution</text>
+<text x="1250.0" y="581" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">Run executable Python tests</text>
+<line x1="1250" y1="605" x2="1250" y2="690" stroke="#52677d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1030" y="695" width="440" height="80" rx="14" fill="#ddf5eb" stroke="#45637e" stroke-width="2"/>
+<text x="1250.0" y="725" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#17365d">Execution Reports</text>
+<text x="1250.0" y="751" text-anchor="middle" font-family="Arial" font-size="15" fill="#34495e">XML + TXT reports</text>
+<path d="M470 715 H495 V225 H530" fill="none" stroke="#8262bc" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="750" y="1000" text-anchor="middle" font-family="Arial" font-size="20" fill="#34495e">CrewAI coordinates agents | Gemini powers AI | DeepEval evaluates AI output | pytest executes tests</text>
+</svg>

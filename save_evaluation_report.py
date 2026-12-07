@@ -19,7 +19,7 @@ AI QA CREWAI - EVALUATION REPORT
 
 Project: AI_QA_CrewAI
 
-Report Created: {datetime.now().strftime("%B %d, %Y")}
+Report Created: {datetime.now().astimezone().strftime("%B %d, %Y | %I:%M:%S %p | UTC%z")}
 
 STLC Stages:
 1. Requirement Analysis

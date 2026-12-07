@@ -1,6 +1,6 @@
 # QA TEST REVIEW REPORT
 
-**Generated On:** December 04, 2026, 10:24:42 PM India Standard Time
+**Generated On:** December 07, 2026, 11:25:41 AM India Standard Time
 
 **To:** QA Engineering Team / Test Lead
 **From:** Senior QA Test Reviewer
@@ -9,38 +9,40 @@
 ---
 
 ### 1. Overall Review Summary
-The provided test suite covers the core functional requirements regarding cart management and checkout. The suite displays a good balance of positive and negative scenarios. However, there are significant gaps regarding edge-case handling, system state transitions, and input validation nuances. Several test cases rely on undefined system behaviors, necessitating strict alignment with the Product Owner (PO) before execution.
+The provided test suite covers the core functional requirements regarding cart management and checkout enforcement. While the basic functional flow is addressed, the suite relies on several assumptions regarding UI behavior and system constraints. Several test cases contain ambiguous expected results, and there is a lack of rigorous edge-case testing regarding stock availability and input sanitization. 
 
 ### 2. Requirement Coverage Analysis
-*   **Coverage Status:** Satisfactory for core functional flows (Add, Update, Checkout, Negative Empty Cart).
-*   **Gap identified:** The requirements specify "registered users," but there is no specific test case confirming that a user *is* registered before proceeding, nor verification that a session maintains cart state across actions.
-*   **Scope:** TC-009 introduces "Guest" logic not explicitly defined in the provided requirements, which currently state "registered users" as the primary persona.
+*   **Add/Update:** Covered (TC-001, TC-002).
+*   **Checkout:** Covered (TC-003, TC-004).
+*   **Registered User Constraint:** Covered (TC-009).
+*   **Missing Requirements:** The requirements do not explicitly define stock availability, removing items from the cart, or handling concurrent sessions. The test cases cover these via assumptions, which are technically outside the scope of the provided requirement.
 
 ### 3. Duplicate Test Cases
-*   No direct duplicate test cases identified. The suite maintains a logical progression of actions.
+*   No exact duplicate test cases identified. However, TC-004 and the clarification needed for "Empty Cart UI" overlap; the testing strategy is split between two potential states (disabled vs. hidden) which should be refined into two distinct test cases if both behaviors are considered valid.
 
 ### 4. Missing Test Scenarios
-*   **Quantity "0":** Missing a scenario for setting quantity to 0 to verify if this acts as a "remove" command.
-*   **Stock Out/Availability:** No test for updating quantity to a value higher than available inventory (Constraint verification).
-*   **Persistence:** Missing a scenario to verify that cart contents persist after a page refresh or a re-login.
-*   **Multiple Items:** Missing a test case where a cart contains more than one distinct product type to ensure updates are specific to the correct line item.
-*   **Session Timeout:** What happens to the cart if the user's session expires before checkout?
+*   **Remove Item Scenario:** There is no explicit test case for removing a product from the cart (e.g., clicking a 'Remove' button/link).
+*   **Product Availability/Inventory:** No test case for attempting to checkout when a previously added product goes out-of-stock.
+*   **Cart Persistence (Database vs. Local Storage):** TC-008 assumes session-based persistence but does not verify if the cart persists across different browsers or devices (device synchronization).
+*   **Input Validation:** No test case for entering non-numeric characters (e.g., letters or special characters) into the quantity field.
 
 ### 5. Unsupported Assumptions
-*   **TC-005:** Assumes that the system should allow a click and then show an error. It is equally possible the button should be disabled (UX requirement).
-*   **TC-007/008:** Assumes that the system has server-side validation for non-numeric/negative characters. These are treated as requirements, but should be treated as expectations to be confirmed.
-*   **TC-009:** Assumes the system handles Guest users. The requirement only mentions "registered users," so we cannot assume the behavior for unregistered users without clarification.
+*   **TC-004:** Assumes the system provides feedback (disabled button or error) for an empty cart; if the requirement only says "not be allowed," the system might simply do nothing, which is a poor UX but technically satisfies the requirement.
+*   **TC-006:** Assumes the system should default to '1' or reject '0'. This is a business logic assumption that has not been confirmed.
+*   **TC-007:** Assumes a maximum quantity integer limit exists. Without a defined business rule, this is a technical assumption.
+*   **TC-009:** Assumes the system enforces registration. If the business requirement changes to allow guest checkout, this test case is invalidated.
 
 ### 6. Expected Result Review
-*   **TC-007:** The expected result "System rejects input or reverts to last valid numeric value" is **ambiguous**. A test case should have a single, deterministic expected outcome. 
-*   **TC-004:** "System redirects user to the Checkout/Payment page" is vague. The "Checkout" process must be clearly defined (e.g., does it land on a shipping page or payment page?) to validate success.
+*   **TC-003:** "Redirected to the checkout/payment page" is ambiguous. It fails to define what happens if the user reaches the page but session/authentication expires mid-flow.
+*   **TC-004:** "Checkout button is disabled OR error message is displayed." Expected results should be deterministic. This should be split into two separate test cases to avoid ambiguity in pass/fail reporting.
+*   **TC-006:** "System rejects input OR defaults to 1." This is non-deterministic. A test case must have a single, expected outcome based on the system design specification.
 
 ### 7. Improvement Recommendations
-*   **Refine TC-007:** Split into two separate test cases: one for non-numeric input and one for unexpected character input, defining a single expected behavior (e.g., "Field reverts to last valid value").
-*   **Explicit State Validation:** Add a test case for removing a product entirely from the cart to ensure the total price recalculates correctly.
-*   **Formalize Boundary Tests:** Explicitly define "Maximum Stock" boundary tests once the PO confirms the logic.
-*   **UI/UX testing:** Ensure that the "Checkout" button state (Enabled/Disabled) is explicitly tested for empty carts as per PO clarification.
+1.  **Refine Expected Results:** Replace "OR" statements in expected results with specific, documented requirements for each scenario.
+2.  **Explicit UI/UX Testing:** Add a test case for removing items from the cart via a designated UI element (not just via the quantity field).
+3.  **Input Sanitization:** Add a negative test case for entering invalid data types (alpha-numeric/special characters) into the quantity field.
+4.  **Requirement Documentation:** Formalize the "Clarification Required" items into a PRD addendum so that test cases reflect actual business rules rather than tester assumptions.
 
 ### 8. Final Review Status
 **Status: Needs Revision.**
-The test suite is structurally sound but functionally incomplete due to missing requirements regarding inventory management and guest user handling. Execution should be blocked until the PO provides the requested clarifications, particularly regarding "zero quantity" behavior and "checkout button" state management.
+The test suite is functionally sound but technically weak in the area of non-deterministic expected results. Approval is withheld until the Product Owner provides clarification on the points listed in the "Important Clarifications" section and the ambiguous expected results are resolved.

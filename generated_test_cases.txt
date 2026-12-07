@@ -1,29 +1,35 @@
-Generated On: December 04, 2026, 10:24:42 PM India Standard Time
+Generated On: December 07, 2026, 11:25:41 AM India Standard Time
 ============================================================
 
-### Test Case Suite: Shopping Cart & Checkout
+Below are the comprehensive test cases based on the provided requirements and analysis.
 
-The following test cases are designed based on the provided requirements and identified ambiguities. 
+### Test Case Document: Shopping Cart and Checkout Functionality
 
-| TC ID | Test Scenario | Preconditions | Test Steps | Test Data | Expected Result | Test Type |
+| Test Case ID | Test Scenario | Preconditions | Test Steps | Test Data | Expected Result | Test Type |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TC-001** | Add product to cart as registered user | User is logged in | 1. Navigate to product page. 2. Click "Add to Cart". | Product: "Test Item A" | Item appears in the cart; Cart count increments to 1. | Positive/Functional |
-| **TC-002** | Update quantity (Increase) | User is logged in; Cart has 1 item | 1. Go to Cart. 2. Change quantity from 1 to 5. 3. Click "Update". | Quantity: 5 | Total price updates; Cart reflects 5 units of the item. | Positive/Functional |
-| **TC-003** | Update quantity (Decrease) | User is logged in; Cart has 5 items | 1. Go to Cart. 2. Change quantity from 5 to 2. 3. Click "Update". | Quantity: 2 | Total price updates; Cart reflects 2 units of the item. | Positive/Functional |
-| **TC-004** | Proceed to checkout with items | User is logged in; Cart is not empty | 1. Go to Cart. 2. Click "Checkout". | N/A | System redirects user to the Checkout/Payment page. | Positive/Functional |
-| **TC-005** | Checkout with empty cart | User is logged in; Cart is empty | 1. Go to Cart. 2. Attempt to click "Checkout". | N/A | User remains on cart page; Error message displayed stating cart is empty. | Negative/Functional |
-| **TC-006** | Boundary: Minimum quantity update | User is logged in; Cart has 1 item | 1. Go to Cart. 2. Set quantity to 1. 3. Observe behavior. | Quantity: 1 | Quantity is accepted; Item remains in cart. | Boundary |
-| **TC-007** | Boundary: Non-numeric quantity input | User is logged in; Cart has 1 item | 1. Go to Cart. 2. Enter "abc" in quantity field. 3. Click "Update". | Quantity: "abc" | System rejects input or reverts to last valid numeric value. | Negative/Boundary |
-| **TC-008** | Boundary: Negative quantity input | User is logged in; Cart has 1 item | 1. Go to Cart. 2. Enter "-1" in quantity field. 3. Click "Update". | Quantity: -1 | System displays validation error for invalid quantity. | Negative/Boundary |
-| **TC-009** | Unauthorized Access (Guest) | User is not logged in | 1. Navigate to product page. 2. Click "Add to Cart". | N/A | Application prompts user to login or register. | Negative/Functional |
+| **TC-001** | Add product to cart | User is logged in | Navigate to product page, click 'Add to Cart' | Product A | Item is added to the cart; cart count updates | Positive / Functional |
+| **TC-002** | Increase product quantity | User has 1 unit of Product A in cart | Go to cart, change quantity from 1 to 2, click 'Update' | Qty: 2 | Quantity is updated to 2 and subtotal reflects the change | Positive / Functional |
+| **TC-003** | Checkout with items in cart | User has items in cart | Click 'Proceed to Checkout' | N/A | User is redirected to the checkout/payment page | Positive / Functional |
+| **TC-004** | Prevent checkout with empty cart | Cart is empty | Navigate to cart page | N/A | Checkout button is disabled or an error message "Cart is empty" is displayed | Negative / Functional |
+| **TC-005** | Minimum valid quantity | User has 1 unit in cart | Attempt to update quantity to 1 | Qty: 1 | Quantity remains at 1; no error generated | Boundary |
+| **TC-006** | Zero/Negative quantity input | User has 1 unit in cart | Attempt to input '0' or '-1' in quantity field | Qty: 0 or -1 | System rejects input or defaults to 1; error message displayed | Negative / Boundary |
+| **TC-007** | Large quantity input | Product is available | Enter a value exceeding max integer (e.g., 999,999) | Qty: 999999 | System displays an error message regarding max allowed quantity | Boundary |
+| **TC-008** | Persistent cart across sessions | User adds item, logs out, logs in | Add item to cart, log out, log in again | User credentials | Previously added item is still present in the cart | Positive / Functional |
+| **TC-009** | Unauthorized checkout attempt | User is not logged in | Navigate to checkout URL directly | N/A | User is redirected to Login page | Negative / Functional |
 
 ---
 
-### Clarification Requests for Product Owner (PO)
-The following behaviors are currently undefined in the requirements and require your input to finalize the test strategy:
+### Important Clarifications Required from Product Owner
+As per the requirement analysis, the following behaviors require immediate clarification to refine the test suite:
 
-1.  **Zero Quantity Removal:** Should updating an item's quantity to "0" automatically remove it from the cart, or should it trigger an error/do nothing?
-2.  **Checkout State:** Regarding TC-005, should the "Checkout" button be **disabled/greyed out** when the cart is empty, or should it be **active** and trigger a validation error upon clicking? 
-3.  **Maximum Stock Boundary:** Please clarify if the system should allow users to enter a quantity that exceeds current stock levels. (Currently, we cannot verify if the system rejects such inputs).
-4.  **Guest Checkout Policy:** The requirement specifies "registered users." Should we explicitly block non-registered users from adding items, or can they add items and only be forced to register at the point of checkout?
-5.  **Checkout Definition:** Does "proceed to checkout" imply a single step or a multi-step flow? We need to define the endpoint for success criteria (e.g., reaching the final confirmation page).
+1.  **Removal Logic:** Is setting quantity to '0' the intended way to remove an item, or is a dedicated 'Remove' button required? (Currently testing as a constraint on quantity input).
+2.  **Empty Cart UI:** Should the 'Checkout' button be **hidden** or **disabled (greyed out)** when the cart is empty? (Currently testing for both as an "either/or" scenario).
+3.  **Inventory Thresholds:** Is there a maximum per-user quantity limit for products? (Requirement lacks specific business rules for inventory capacity).
+4.  **Checkout Flow:** Does "Proceed to Checkout" imply a modal, a redirection, or a multi-step form? This impacts the verification of the "Expected Result" in TC-003.
+5.  **Guest Checkout:** Please confirm if the "registered user" requirement is mandatory. If guests are allowed to checkout, the "Unauthorized Access" negative test case (TC-009) becomes invalid.
+
+***
+
+**Note on Test Execution:**
+*   *Boundary testing assumes no specific system configuration for maximum cart limits exists beyond standard data type limitations.*
+*   *The "Flagged Assumptions" listed in the context remain placeholders until the Product Owner provides specific requirements for inventory and guest access.*
